@@ -56,3 +56,9 @@ $ composer require --dev ucan-lab/laravel-dacapo
 $ git add .
 $ git commit -m "chore composer require --dev ucan-lab/laravel-dacapo"
 ```
+
+```
+$ docker compose exec app bash
+$ cd /packages/laravel-dacapo
+$ composer install
+```

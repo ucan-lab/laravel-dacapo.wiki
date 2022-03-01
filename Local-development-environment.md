@@ -46,3 +46,13 @@ composer.json
         }
     ],
 ```
+
+```
+$ docker compose exec app bash
+$ composer require --dev ucan-lab/laravel-dacapo
+```
+
+```
+$ git add .
+$ git commit -m "chore composer require --dev ucan-lab/laravel-dacapo"
+```

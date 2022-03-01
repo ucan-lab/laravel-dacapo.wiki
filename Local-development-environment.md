@@ -1,6 +1,48 @@
 ```
 $ mkdir dacapo
 $ cd dacapo
-$ git clone git@github.com:ucan-lab/docker-laravel.git
+$ git clone git@github.com:ucan-lab/docker-laravel.git laravel-dacapo-docker
 $ git clone git@github.com:ucan-lab/laravel-dacapo.git
+```
+
+`laravel-dacapo-docker/infra/docker/php/Dockerfile`
+
+```
+FROM php:8.0-fpm-bullseye
+```
+
+`laravel-dacapo-docker/docker-compose.yml`
+
+```
+services:
+  app:
+    # Add
+    volumes:
+      - type: bind
+        source: ../laravel-dacapo
+        target: /packages/laravel-dacapo
+```
+
+```
+$ cd laravel-dacapo-docker
+$ make create-project
+```
+
+```
+$ rm -rf .git
+$ git init
+$ git add .
+$ git commit -m "first commit"
+```
+
+composer.json
+
+```
+    "repositories": [
+        {
+            "type": "path",
+            "url": "/packages/laravel-dacapo",
+            "symlink": true
+        }
+    ],
 ```

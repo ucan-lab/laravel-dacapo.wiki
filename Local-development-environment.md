@@ -8,7 +8,7 @@ $ git clone git@github.com:ucan-lab/laravel-dacapo.git
 `laravel-dacapo-docker/infra/docker/php/Dockerfile`
 
 ```
-FROM php:8.0-fpm-bullseye
+FROM php:8.0-fpm-bullseye AS base
 ```
 
 `laravel-dacapo-docker/docker-compose.yml`

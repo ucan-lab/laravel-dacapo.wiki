@@ -11,7 +11,7 @@ $ git clone git@github.com:ucan-lab/laravel-dacapo.git
 FROM php:8.0-fpm-bullseye AS base
 ```
 
-`laravel-dacapo-docker/docker-compose.yml`
+Add to `services.app.volumes` of `laravel-dacapo-docker/docker-compose.yml`
 
 ```
 services:
@@ -23,10 +23,14 @@ services:
         target: /packages/laravel-dacapo
 ```
 
+Create a Laravel project.
+
 ```
 $ cd laravel-dacapo-docker
 $ make create-project
 ```
+
+Git initialize.
 
 ```
 $ rm -rf .git
@@ -35,7 +39,7 @@ $ git add .
 $ git commit -m "first commit"
 ```
 
-composer.json
+Edit `composer.json`
 
 ```
     "repositories": [
@@ -46,6 +50,8 @@ composer.json
         }
     ],
 ```
+
+Install `ucan-lab/laravel-dacapo`
 
 ```
 $ docker compose exec app bash
